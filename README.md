@@ -1,58 +1,167 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sorriso Pleno Odontologia
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema de gerenciamento de uma clínica odontológica, desenvolvido como projeto acadêmico utilizando Laravel e PostgreSQL.
 
-## About Laravel
+O objetivo é facilitar o controle de pacientes, produtos e serviços odontológicos e agendamentos.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Tecnologias utilizadas
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- PHP
+- Laravel
+- PostgreSQL
+- HTML e CSS
+- Laravel Sanctum
+- API REST
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Funcionalidades
 
-## Learning Laravel
+### Pacientes
+- Cadastrar, consultar, editar e excluir pacientes.
+- Pesquisar pacientes por nome ou CPF.
+- Listar os registros com paginação.
+- Validar os dados antes do cadastro.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Produtos e serviços
+- Cadastrar, consultar, editar e excluir produtos e serviços.
+- Informar descrição, categoria e preço.
+- Controlar a situação ativa ou inativa.
+- Registrar duração de serviços e quantidade em estoque de produtos.
+- Filtrar por tipo e categoria.
+- Ordenar por preço.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Agendamentos
+- Cadastrar e consultar agendamentos.
+- Selecionar o paciente e os produtos ou serviços.
+- Informar data, horário e cadeira.
+- Calcular automaticamente o valor total.
+- Editar e cancelar agendamentos.
+- Impedir agendamentos em horários já ocupados na mesma cadeira.
+- Não permitir agendamentos em datas passadas.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Banco de dados
 
-## Agentic Development
+O projeto utiliza PostgreSQL para armazenar as informações.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Principais tabelas:
+- `users`
+- `pacientes`
+- `produtos`
+- `agendamentos`
+- `agendamento_produto`
+
+O relacionamento entre agendamentos e produtos permite registrar os itens e suas quantidades e preços.
+
+## Como executar o projeto
+
+### 1. Clonar o repositório
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone URL_DO_REPOSITORIO
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Entre na pasta do projeto:
 
-## Contributing
+```bash
+cd Sorriso_Pleno_Odontologia
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 2. Instalar as dependências
 
-## Code of Conduct
+```bash
+composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 3. Configurar o ambiente
 
-## Security Vulnerabilities
+Crie o arquivo `.env` a partir do exemplo:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+copy .env.example .env
+```
 
-## License
+Gere a chave da aplicação:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan key:generate
+```
+
+Configure no `.env` o acesso ao PostgreSQL, informando o nome do banco, usuário e senha.
+
+### 4. Criar as tabelas
+
+Crie previamente o banco de dados `sorriso_pleno` no PostgreSQL.
+
+Depois execute:
+
+```bash
+php artisan migrate --seed
+```
+
+Esse comando cria as tabelas e executa os dados iniciais. Deve ser utilizado na instalação de um banco novo.
+
+### 5. Iniciar o servidor
+
+```bash
+php artisan serve
+```
+
+Acesse:
+
+http://127.0.0.1:8000
+
+## API REST
+
+A API utiliza Laravel Sanctum para autenticação por token.
+
+### Autenticação
+
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/api/login` | Realizar login |
+| POST | `/api/logout` | Encerrar sessão |
+| GET | `/api/user` | Consultar usuário autenticado |
+
+### Pacientes
+
+| Método | Rota | Descrição |
+|---|---|---|
+| GET | `/api/pacientes` | Listar pacientes |
+| POST | `/api/pacientes` | Cadastrar paciente |
+| GET | `/api/pacientes/{id}` | Consultar paciente |
+| PUT/PATCH | `/api/pacientes/{id}` | Atualizar paciente |
+| DELETE | `/api/pacientes/{id}` | Excluir paciente |
+
+### Produtos e serviços
+
+| Método | Rota | Descrição |
+|---|---|---|
+| GET | `/api/produtos` | Listar produtos e serviços |
+| GET | `/api/produtos/{id}` | Consultar produto ou serviço |
+
+### Agendamentos
+
+| Método | Rota | Descrição |
+|---|---|---|
+| GET | `/api/agendamentos` | Listar agendamentos |
+| GET | `/api/agendamentos/{id}` | Consultar agendamento |
+| POST | `/api/agendamentos` | Cadastrar agendamento |
+
+As rotas protegidas exigem um token Bearer obtido pelo login.
+
+### Respostas HTTP
+
+A API utiliza códigos HTTP para indicar o resultado das requisições, como:
+
+- `200`: operação realizada com sucesso.
+- `201`: registro criado.
+- `401`: usuário não autenticado.
+- `404`: registro não encontrado.
+- `422`: dados inválidos ou conflito de horário.
+
+## Segurança e validações
+
+O projeto utiliza:
+- Form Requests para validar os dados recebidos.
+- Proteção CSRF nos formulários.
+- Eloquent ORM para trabalhar com o banco de dados.
+- Proteção de rotas com Laravel

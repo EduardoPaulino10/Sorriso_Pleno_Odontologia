@@ -3,14 +3,38 @@ namespace App\Http\Controllers;
 
 use App\Models\Produto;
 use App\Http\Requests\ProdutoRequest;
+use Illuminate\Http\Request;
 
 class ProdutoController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $produtos = Produto::orderBy('nome')->paginate(10);
+        $consulta = Produto::query();
 
-        return view('produtos.index', compact('produtos'));
+        if ($request->filled('tipo')) {
+            $consulta->where('tipo', $request->tipo);
+        }
+
+        if ($request->filled('categoria')) {
+            $consulta->where('categoria', $request->categoria);
+        }
+
+        if ($request->preco == 'menor') {
+            $consulta->orderBy('preco', 'asc');
+        } elseif ($request->preco == 'maior') {
+            $consulta->orderBy('preco', 'desc');
+        } else {
+            $consulta->orderBy('nome');
+        }
+
+        $produtos = $consulta->paginate(10)->withQueryString();
+
+        $categorias = Produto::select('categoria')
+            ->distinct()
+            ->orderBy('categoria')
+            ->get();
+
+        return view('produtos.index', compact('produtos', 'categorias'));
     }
 
     public function create()

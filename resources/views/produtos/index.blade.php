@@ -1,20 +1,46 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Produtos e Serviços - Sorriso Pleno</title>
-</head>
-<body>
-    <h1>Produtos e serviços cadastrados</h1>
+@extends('layouts.app')
 
-    <a href="{{ route('produtos.create') }}">Cadastrar novo</a>
+@section('content')
+
+    <h2>Produtos e serviços cadastrados</h2>
+
+    <a href="{{ route('produtos.create') }}">Cadastrar produto ou serviço</a>
+
+    <form action="{{ route('produtos.index') }}" method="GET">
+        <label>Tipo:</label>
+        <select name="tipo">
+            <option value="">Todos</option>
+            <option value="produto" {{ request('tipo') == 'produto' ? 'selected' : '' }}>Produto</option>
+            <option value="servico" {{ request('tipo') == 'servico' ? 'selected' : '' }}>Serviço</option>
+        </select>
+
+        <label>Categoria:</label>
+        <select name="categoria">
+            <option value="">Todas</option>
+            @foreach ($categorias as $categoria)
+                <option value="{{ $categoria->categoria }}"
+                    {{ request('categoria') == $categoria->categoria ? 'selected' : '' }}>
+                    {{ $categoria->categoria }}
+                </option>
+            @endforeach
+        </select>
+
+        <label>Ordenar preço:</label>
+        <select name="preco">
+            <option value="">Nome</option>
+            <option value="menor" {{ request('preco') == 'menor' ? 'selected' : '' }}>Menor preço</option>
+            <option value="maior" {{ request('preco') == 'maior' ? 'selected' : '' }}>Maior preço</option>
+        </select>
+
+        <button type="submit">Filtrar</button>
+        <a href="{{ route('produtos.index') }}">Limpar</a>
+    </form>
 
     @if (session('sucesso'))
         <p>{{ session('sucesso') }}</p>
     @endif
 
-    <table border="1">
+    <table>
         <tr>
             <th>Nome</th>
             <th>Tipo</th>
@@ -29,7 +55,7 @@
                 <td>{{ $produto->nome }}</td>
                 <td>{{ $produto->tipo }}</td>
                 <td>{{ $produto->categoria }}</td>
-                <td>R$ {{ $produto->preco }}</td>
+                <td>R$ {{ number_format($produto->preco, 2, ',', '.') }}</td>
                 <td>{{ $produto->ativo ? 'Ativo' : 'Inativo' }}</td>
                 <td>
                     <a href="{{ route('produtos.edit', $produto->id) }}">Editar</a>
@@ -45,5 +71,5 @@
     </table>
 
     {{ $produtos->links() }}
-</body>
-</html>
+
+@endsection

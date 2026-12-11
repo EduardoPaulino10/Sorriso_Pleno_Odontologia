@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agendamentos - Sorriso Pleno</title>
-</head>
-<body>
-    <h1>Agendamentos</h1>
+@extends('layouts.app')
+
+@section('content')
+
+    <h2>Agendamentos cadastrados</h2>
 
     <a href="{{ route('agendamentos.create') }}">Novo agendamento</a>
 
@@ -14,7 +10,7 @@
         <p>{{ session('sucesso') }}</p>
     @endif
 
-    <table border="1">
+    <table>
         <tr>
             <th>Paciente</th>
             <th>Data</th>
@@ -22,6 +18,7 @@
             <th>Cadeira</th>
             <th>Valor</th>
             <th>Status</th>
+            <th>Ações</th>
         </tr>
 
         @foreach ($agendamentos as $agendamento)
@@ -34,12 +31,25 @@
                     {{ $agendamento->horario_fim }}
                 </td>
                 <td>{{ $agendamento->cadeira }}</td>
-                <td>R$ {{ $agendamento->valor_total }}</td>
+                <td>R$ {{ number_format($agendamento->valor_total, 2, ',', '.') }}</td>
                 <td>{{ $agendamento->status }}</td>
+                <td>
+                    <a href="{{ route('agendamentos.edit', $agendamento->id) }}">
+                        Editar
+                    </a>
+
+                    @if ($agendamento->status != 'cancelado')
+                        <form action="{{ route('agendamentos.destroy', $agendamento->id) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">Cancelar</button>
+                        </form>
+                    @endif
+                </td>
             </tr>
         @endforeach
     </table>
 
     {{ $agendamentos->links() }}
-</body>
-</html>
+
+@endsection

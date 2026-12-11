@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pacientes - Sorriso Pleno</title>
-</head>
-<body>
-    <h1>Pacientes cadastrados</h1>
+@extends('layouts.app')
+
+@section('content')
+
+    <h2>Pacientes cadastrados</h2>
 
     <a href="{{ route('pacientes.create') }}">Cadastrar paciente</a>
 
@@ -23,7 +19,7 @@
         <p>{{ session('sucesso') }}</p>
     @endif
 
-    <table border="1">
+    <table>
         <tr>
             <th>Nome</th>
             <th>CPF</th>
@@ -52,5 +48,5 @@
     </table>
 
     {{ $pacientes->links() }}
-</body>
-</html>
+
+@endsection

@@ -1,5 +1,6 @@
 <?php
 namespace App\Http\Requests;
+
 use Illuminate\Foundation\Http\FormRequest;
 
 class AgendamentoRequest extends FormRequest
@@ -19,7 +20,8 @@ class AgendamentoRequest extends FormRequest
             'cadeira' => 'required|string|max:50',
             'produtos' => 'required|array|min:1',
             'produtos.*.id' => 'required|exists:produtos,id',
-            'produtos.*.quantidade' => 'required|integer|min:1'
+            'produtos.*.quantidade' => 'required|integer|min:1',
+            'status' => 'sometimes|in:pendente,confirmado,concluido,cancelado',
         ];
     }
 }

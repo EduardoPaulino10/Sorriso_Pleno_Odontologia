@@ -1,14 +1,18 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Novo Agendamento - Sorriso Pleno</title>
-</head>
-<body>
-    <h1>Novo agendamento</h1>
+@extends('layouts.app')
+
+@section('content')
+
+    <h2>Novo agendamento</h2>
 
     <a href="{{ route('agendamentos.index') }}">Voltar</a>
+
+    @if ($errors->any())
+        <ul>
+            @foreach ($errors->all() as $erro)
+                <li>{{ $erro }}</li>
+            @endforeach
+        </ul>
+    @endif
 
     <form action="{{ route('agendamentos.store') }}" method="POST">
         @csrf
@@ -78,5 +82,5 @@
 
         <button type="submit">Cadastrar agendamento</button>
     </form>
-</body>
-</html>
+
+@endsection
