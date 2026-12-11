@@ -2,6 +2,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class AgendamentoRequest extends FormRequest
 {
@@ -19,7 +20,10 @@ class AgendamentoRequest extends FormRequest
             'horario_fim' => 'required|date_format:H:i|after:horario_inicio',
             'cadeira' => 'required|string|max:50',
             'produtos' => 'required|array|min:1',
-            'produtos.*.id' => 'required|exists:produtos,id',
+            'produtos.*.id' => [
+                'required',
+                Rule::exists('produtos', 'id')->where('ativo', true),
+            ],
             'produtos.*.quantidade' => 'required|integer|min:1',
             'status' => 'sometimes|in:pendente,confirmado,concluido,cancelado',
         ];

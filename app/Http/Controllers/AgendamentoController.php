@@ -5,6 +5,7 @@ use App\Http\Requests\AgendamentoRequest;
 use App\Models\Agendamento;
 use App\Models\Paciente;
 use App\Models\Produto;
+use Illuminate\Support\Facades\DB;
 
 class AgendamentoController extends Controller
 {
@@ -37,9 +38,13 @@ class AgendamentoController extends Controller
 
         $itens = $this->prepararItens($dados['produtos']);
         $dados['valor_total'] = $this->calcularTotal($itens);
+        $dados['status'] = $dados['status'] ?? 'pendente';
+        unset($dados['produtos']);
 
-        $agendamento = Agendamento::create($dados);
-        $agendamento->produtos()->attach($itens);
+        DB::transaction(function () use ($dados, $itens) {
+            $agendamento = Agendamento::create($dados);
+            $agendamento->produtos()->attach($itens);
+        });
 
         return redirect()->route('agendamentos.index')
             ->with('sucesso', 'Agendamento cadastrado com sucesso!');
@@ -67,9 +72,12 @@ class AgendamentoController extends Controller
 
         $itens = $this->prepararItens($dados['produtos']);
         $dados['valor_total'] = $this->calcularTotal($itens);
+        unset($dados['produtos']);
 
-        $agendamento->update($dados);
-        $agendamento->produtos()->sync($itens);
+        DB::transaction(function () use ($agendamento, $dados, $itens) {
+            $agendamento->update($dados);
+            $agendamento->produtos()->sync($itens);
+        });
 
         return redirect()->route('agendamentos.index')
             ->with('sucesso', 'Agendamento atualizado com sucesso!');

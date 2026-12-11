@@ -65,6 +65,11 @@ class ProdutoController extends Controller
 
     public function destroy(Produto $produto)
     {
+        if ($produto->agendamentos()->exists()) {
+            return redirect()->route('produtos.index')
+                ->with('erro', 'Não é possível excluir este produto ou serviço, pois ele está vinculado a agendamentos.');
+        }
+
         $produto->delete();
 
         return redirect()->route('produtos.index')

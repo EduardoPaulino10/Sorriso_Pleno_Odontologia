@@ -4,7 +4,7 @@
 
     <h2>Agendamentos cadastrados</h2>
 
-    <a href="{{ route('agendamentos.create') }}">Novo agendamento</a>
+    <a href="{{ route('agendamentos.create') }}" class="btn-principal">Novo agendamento</a>
 
     @if (session('sucesso'))
         <p>{{ session('sucesso') }}</p>

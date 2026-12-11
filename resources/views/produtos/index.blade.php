@@ -4,7 +4,7 @@
 
     <h2>Produtos e serviços cadastrados</h2>
 
-    <a href="{{ route('produtos.create') }}">Cadastrar produto ou serviço</a>
+    <a href="{{ route('produtos.create') }}" class="btn-principal">Cadastrar produto ou serviço</a>
 
     <form action="{{ route('produtos.index') }}" method="GET">
         <label>Tipo:</label>
@@ -38,6 +38,10 @@
 
     @if (session('sucesso'))
         <p>{{ session('sucesso') }}</p>
+    @endif
+
+    @if (session('erro'))
+        <p>{{ session('erro') }}</p>
     @endif
 
     <table>

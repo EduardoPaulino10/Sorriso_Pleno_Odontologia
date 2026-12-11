@@ -54,6 +54,12 @@ class PacienteApiController extends Controller
 
     public function destroy(Paciente $paciente)
     {
+        if ($paciente->agendamentos()->exists()) {
+            return response()->json([
+                'mensagem' => 'Não é possível excluir este paciente, pois ele possui agendamentos vinculados.'
+            ], 409);
+        }
+
         $paciente->delete();
 
         return response()->json([

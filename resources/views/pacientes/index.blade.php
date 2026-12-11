@@ -4,7 +4,7 @@
 
     <h2>Pacientes cadastrados</h2>
 
-    <a href="{{ route('pacientes.create') }}">Cadastrar paciente</a>
+    <a href="{{ route('pacientes.create') }}" class="btn-principal">Cadastrar paciente</a>
 
     <form action="{{ route('pacientes.index') }}" method="GET">
         <input type="text" name="busca"
@@ -17,6 +17,10 @@
 
     @if (session('sucesso'))
         <p>{{ session('sucesso') }}</p>
+    @endif
+
+    @if (session('erro'))
+        <p>{{ session('erro') }}</p>
     @endif
 
     <table>

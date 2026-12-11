@@ -1,26 +1,29 @@
 <?php
 namespace Database\Factories;
 
-use App\Models\Produto;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ProdutoFactory extends Factory
 {
-    protected $model = Produto::class;
-
     public function definition(): array
     {
         $tipo = fake()->randomElement(['produto', 'servico']);
 
         return [
-            'nome' => fake()->words(2, true),
-            'descricao' => fake()->sentence(),
+            'nome' => $tipo === 'produto'
+                ? fake()->randomElement(['Escova de dentes', 'Fio dental', 'Creme dental', 'Kit de higiene bucal'])
+                : fake()->randomElement(['Limpeza dentária', 'Aplicação de flúor', 'Clareamento dental', 'Avaliação odontológica']),
+
+            'descricao' => $tipo === 'produto'
+                ? 'Produto utilizado para cuidados com a higiene bucal.'
+                : 'Procedimento realizado para cuidar da saúde bucal.',
+
             'tipo' => $tipo,
-            'categoria' => fake()->randomElement(['Odontologia', 'Higiene', 'Equipamentos']),
-            'preco' => fake()->randomFloat(2, 20, 500),
+            'categoria' => $tipo === 'produto' ? 'Higiene' : 'Odontologia',
+            'preco' => fake()->randomFloat(2, 30, 500),
             'ativo' => true,
-            'duracao' => $tipo == 'servico' ? 30 : null,
-            'quantidade_estoque' => $tipo == 'produto' ? 10 : null,
+            'duracao' => $tipo === 'servico' ? 30 : null,
+            'quantidade_estoque' => $tipo === 'produto' ? 10 : null,
         ];
     }
 }

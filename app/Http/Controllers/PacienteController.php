@@ -48,6 +48,11 @@ class PacienteController extends Controller
 
     public function destroy(Paciente $paciente)
     {
+        if ($paciente->agendamentos()->exists()) {
+            return redirect()->route('pacientes.index')
+                ->with('erro', 'Não é possível excluir este paciente, pois ele possui agendamentos vinculados.');
+        }
+
         $paciente->delete();
 
         return redirect()->route('pacientes.index')
