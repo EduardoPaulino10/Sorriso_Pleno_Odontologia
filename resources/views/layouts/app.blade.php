@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sorriso Pleno Odontologia</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -26,6 +28,7 @@
         nav {
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
             gap: 6px 22px;
         }
 
@@ -39,6 +42,25 @@
 
         nav a:hover {
             border-bottom-color: rgba(255, 255, 255, 0.75);
+        }
+
+        nav form {
+            margin: 0;
+        }
+
+        nav button {
+            padding: 7px 14px;
+            border: 1px solid white;
+            border-radius: 5px;
+            background: transparent;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        nav button:hover {
+            background: white;
+            color: #176b70;
         }
 
         main {
@@ -243,6 +265,7 @@
         }
     </style>
 </head>
+
 <body>
     <header>
         <h1>Sorriso Pleno Odontologia</h1>
@@ -251,6 +274,11 @@
             <a href="{{ route('pacientes.index') }}">Pacientes</a>
             <a href="{{ route('produtos.index') }}">Produtos e serviços</a>
             <a href="{{ route('agendamentos.index') }}">Agendamentos</a>
+
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit">Sair</button>
+            </form>
         </nav>
     </header>
 

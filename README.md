@@ -109,6 +109,15 @@ Acesse:
 
 http://127.0.0.1:8000
 
+### Login
+
+A interface web exige autenticação. Após executar `php artisan migrate --seed`, use o usuário criado pelo seeder:
+
+- E-mail: 
+- Senha: 
+
+A API REST possui login próprio em `POST /api/login` com as mesmas credenciais.
+
 ## API REST
 
 A API utiliza Laravel Sanctum para autenticação por token.

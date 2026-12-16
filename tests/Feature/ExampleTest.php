@@ -10,10 +10,17 @@ class ExampleTest extends TestCase
     /**
      * A basic test example.
      */
-    public function test_the_application_redirects_to_the_patients_page(): void
+    public function test_the_application_redirects_to_the_login_page(): void
     {
         $response = $this->get('/');
 
-        $response->assertRedirect(route('pacientes.index'));
+        $response->assertRedirect(route('login'));
+    }
+
+    public function test_guests_are_redirected_to_the_login_page(): void
+    {
+        $response = $this->get(route('pacientes.index'));
+
+        $response->assertRedirect(route('login'));
     }
 }
