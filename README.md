@@ -113,8 +113,8 @@ http://127.0.0.1:8000
 
 A interface web exige autenticação. Após executar `php artisan migrate --seed`, use o usuário criado pelo seeder:
 
-- E-mail: 
-- Senha: 
+- E-mail: `admin@sorrisopleno.com`
+- Senha: `Senha123!`
 
 A API REST possui login próprio em `POST /api/login` com as mesmas credenciais.
 

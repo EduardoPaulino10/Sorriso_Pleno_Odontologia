@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
@@ -11,20 +10,17 @@ class AuthController extends Controller
     {
         $dados = $request->validate([
             'email' => 'required|email',
-            'password' => 'required|string',
+            'password' => 'required',
         ]);
 
-        if (Auth::attempt([
-            'email' => trim($dados['email']),
-            'password' => $dados['password'],
-        ])) {
+        if (Auth::attempt($dados)) {
             $request->session()->regenerate();
 
             return redirect()->intended(route('pacientes.index'));
         }
 
         return back()->withErrors([
-            'email' => 'E-mail ou senha incorretos.'
+            'email' => 'E-mail ou senha incorretos.',
         ])->onlyInput('email');
     }
 
@@ -34,6 +30,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/login');
+        return redirect()->route('login');
     }
 }
